@@ -1,0 +1,14 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs and caches
+*.log
+.cache/
+
+# Node/JS
+node_modules/
+dist/
+
+# Editor
+.vscode/

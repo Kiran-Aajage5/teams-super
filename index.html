@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Meeting Translator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>Realtime Meeting Translator</h1>
+        <div class="controls">
+          <label>
+            Role
+            <select id="roleSel">
+              <option value="host">Host</option>
+              <option value="join">Join</option>
+            </select>
+          </label>
+          <label>
+            Meeting ID
+            <input id="meetingId" placeholder="auto for host" />
+          </label>
+          <button id="connectBtn">Connect</button>
+          <label>
+            Spoken language
+            <select id="sourceLang"></select>
+          </label>
+          <label>
+            Translate to
+            <select id="targetLang"></select>
+          </label>
+          <label>
+            Voice-out
+            <input type="checkbox" id="ttsToggle" />
+          </label>
+          <label>
+            Auto detect
+            <input type="checkbox" id="autoDetectToggle" checked />
+          </label>
+          <button id="micBtn">Start Mic</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="video-panel">
+          <div class="video-col">
+            <h2>You</h2>
+            <video id="localVideo" autoplay playsinline muted></video>
+            <div id="localCaption" class="caption"></div>
+          </div>
+          <div class="video-col">
+            <h2>Translated</h2>
+            <div id="translatedStream" class="translated"></div>
+          </div>
+        </section>
+
+        <section class="timeline">
+          <h3>Transcript</h3>
+          <ul id="transcriptList"></ul>
+        </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/peerjs@1.5.3/dist/peerjs.min.js"></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
+
